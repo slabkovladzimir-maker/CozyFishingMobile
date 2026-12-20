@@ -141,8 +141,8 @@ fun FishingCanvasTab(controller: FishingGameController, state: GameState) {
             // 3. Дальний берег / силуэты холмов
             val hillPath = Path().apply {
                 moveTo(0f, horizonY)
-                quadraticTo(w * 0.25f, horizonY - 45.dp.toPx(), w * 0.55f, horizonY - 12.dp.toPx())
-                quadraticTo(w * 0.82f, horizonY - 52.dp.toPx(), w, horizonY - 15.dp.toPx())
+                quadraticBezierTo(w * 0.25f, horizonY - 45.dp.toPx(), w * 0.55f, horizonY - 12.dp.toPx())
+                quadraticBezierTo(w * 0.82f, horizonY - 52.dp.toPx(), w, horizonY - 15.dp.toPx())
                 lineTo(w, horizonY)
                 close()
             }
@@ -206,7 +206,7 @@ fun FishingCanvasTab(controller: FishingGameController, state: GameState) {
                 // Удочка (гнущаяся дуга)
                 val rodPath = Path().apply {
                     moveTo(w * 0.04f, h)
-                    quadraticTo(w * 0.14f, h * 0.84f, rodTipX, rodTipY)
+                    quadraticBezierTo(w * 0.14f, h * 0.84f, rodTipX, rodTipY)
                 }
                 drawPath(
                     path = rodPath,
