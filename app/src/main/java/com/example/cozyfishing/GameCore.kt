@@ -95,7 +95,7 @@ class FishingGameController(private val context: Context, private val scope: Cor
     val catalog = listOf(
         FishSpecies("roach", "Плотва", 1, 8, 0.15f, 0.8f, 0.28f, "Обычная", 15, description = "Любит спокойную воду у берега."),
         FishSpecies("perch", "Окунь", 1, 12, 0.2f, 1.4f, 0.36f, "Обычная", 22, TimeOfDay.MORNING, description = "Полосатый хищник, активен на рассвете."),
-        FishSpecies("crucian", "Карась", 2, 10, 0.3f, 2.1f, 0.34f, "Обычная", 28, Weather.CLEAR, description = "Предпочитает тёплую ясную погоду."),
+        FishSpecies("crucian", "Карась", 2, 10, 0.3f, 2.1f, 0.34f, "Обычная", 28, preferredWeather = Weather.CLEAR, description = "Предпочитает тёплую ясную погоду."),
         FishSpecies("bream", "Лещ", 4, 18, 0.8f, 4.2f, 0.48f, "Необычная", 45, TimeOfDay.MORNING, description = "Держится стаями на средних бровках."),
         FishSpecies("tench", "Линь", 3, 15, 0.6f, 3.5f, 0.52f, "Необычная", 55, Weather.FOG, description = "Осторожная рыба, выходит кормиться в туман."),
         FishSpecies("pike", "Щука", 4, 25, 1.5f, 9.5f, 0.72f, "Редкая", 85, Weather.RAIN, description = "Засадный хищник, обожает пасмурную погоду."),
@@ -357,7 +357,7 @@ _state.update { it.copy(tension = tension, fishDistance = dist.coerceAtLeast(0f)
 }
 private fun pickFish(depth: Int, time: TimeOfDay, weather: Weather, rarityBonus: Float): FishSpecies {
 val candidates = catalog.filter { depth in it.minDepth..it.maxDepth }.ifEmpty { catalog }
-val weightedPool = mutableListOf()
+val weightedPool = mutableListOf<FishSpecies>()
 for (fish in candidates) {
 var weight = when (fish.rarity) {
 "Обычная" -> 10
