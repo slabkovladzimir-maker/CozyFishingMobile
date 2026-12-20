@@ -94,18 +94,18 @@ class FishingGameController(private val context: Context, private val scope: Cor
 
     val catalog = listOf(
         FishSpecies("roach", "Плотва", 1, 8, 0.15f, 0.8f, 0.28f, "Обычная", 15, description = "Любит спокойную воду у берега."),
-        FishSpecies("perch", "Окунь", 1, 12, 0.2f, 1.4f, 0.36f, "Обычная", 22, TimeOfDay.MORNING, description = "Полосатый хищник, активен на рассвете."),
+        FishSpecies("perch", "Окунь", 1, 12, 0.2f, 1.4f, 0.36f, "Обычная", 22, preferredTime = TimeOfDay.MORNING, description = "Полосатый хищник, активен на рассвете."),
         FishSpecies("crucian", "Карась", 2, 10, 0.3f, 2.1f, 0.34f, "Обычная", 28, preferredWeather = Weather.CLEAR, description = "Предпочитает тёплую ясную погоду."),
-        FishSpecies("bream", "Лещ", 4, 18, 0.8f, 4.2f, 0.48f, "Необычная", 45, TimeOfDay.MORNING, description = "Держится стаями на средних бровках."),
-        FishSpecies("tench", "Линь", 3, 15, 0.6f, 3.5f, 0.52f, "Необычная", 55, preferredWeather.FOG, description = "Осторожная рыба, выходит кормиться в туман."),
-        FishSpecies("pike", "Щука", 4, 25, 1.5f, 9.5f, 0.72f, "Редкая", 85, preferredWeather.RAIN, description = "Засадный хищник, обожает пасмурную погоду."),
-        FishSpecies("zander", "Судак", 8, 35, 1.2f, 7.8f, 0.68f, "Редкая", 95, TimeOfDay.EVENING, description = "Охотится на глубине в вечерних сумерках."),
+        FishSpecies("bream", "Лещ", 4, 18, 0.8f, 4.2f, 0.48f, "Необычная", 45, preferredTime = TimeOfDay.MORNING, description = "Держится стаями на средних бровках."),
+        FishSpecies("tench", "Линь", 3, 15, 0.6f, 3.5f, 0.52f, "Необычная", 55, preferredWeather = Weather.FOG, description = "Осторожная рыба, выходит кормиться в туман."),
+        FishSpecies("pike", "Щука", 4, 25, 1.5f, 9.5f, 0.72f, "Редкая", 85, preferredWeather = Weather.RAIN, description = "Засадный хищник, обожает пасмурную погоду."),
+        FishSpecies("zander", "Судак", 8, 35, 1.2f, 7.8f, 0.68f, "Редкая", 95, preferredTime = TimeOfDay.EVENING, description = "Охотится на глубине в вечерних сумерках."),
         FishSpecies("carp", "Сазан", 6, 30, 2.5f, 16.0f, 0.85f, "Редкая", 120, description = "Мощный боец, делает резкие рывки ко дну."),
-        FishSpecies("burbot", "Налим", 14, 48, 1.5f, 8.0f, 0.75f, "Трофей", 160, TimeOfDay.NIGHT, description = "Ночной обитатель холодных глубин."),
-        FishSpecies("catfish", "Сом", 18, 65, 6.0f, 45.0f, 1.05f, "Трофей", 240, TimeOfDay.NIGHT, description = "Хозяин глубоких ям, выходит ночью."),
-        FishSpecies("trout", "Форель", 12, 42, 1.0f, 5.5f, 0.82f, "Трофей", 210, preferredWeather.RAIN, description = "Стремительная рыба чистых прохладных вод."),
+        FishSpecies("burbot", "Налим", 14, 48, 1.5f, 8.0f, 0.75f, "Трофей", 160, preferredTime = TimeOfDay.NIGHT, description = "Ночной обитатель холодных глубин."),
+        FishSpecies("catfish", "Сом", 18, 65, 6.0f, 45.0f, 1.05f, "Трофей", 240, preferredTime = TimeOfDay.NIGHT, description = "Хозяин глубоких ям, выходит ночью."),
+        FishSpecies("trout", "Форель", 12, 42, 1.0f, 5.5f, 0.82f, "Трофей", 210, preferredWeather = Weather.RAIN, description = "Стремительная рыба чистых прохладных вод."),
         FishSpecies("sterlet", "Стерлядь", 25, 70, 1.8f, 9.0f, 0.90f, "Легендарная", 320, description = "Ценная донная рыба из семейства осетровых."),
-        FishSpecies("taimen", "Таймень", 35, 85, 8.0f, 38.0f, 1.22f, "Легендарная", 480, TimeOfDay.EVENING, description = "Речной тигр, требует самой прочной лески."),
+        FishSpecies("taimen", "Таймень", 35, 85, 8.0f, 38.0f, 1.22f, "Легендарная", 480, preferredTime = TimeOfDay.EVENING, description = "Речной тигр, требует самой прочной лески."),
         FishSpecies("beluga", "Белуга", 50, 100, 25.0f, 95.0f, 1.45f, "Мифическая", 850, description = "Гигант самых глубоких впадин водоёма.")
     )
 
@@ -237,11 +237,11 @@ class FishingGameController(private val context: Context, private val scope: Cor
             val d = _state.value.depth
             playTone(ToneGenerator.TONE_SUP_DIAL, 120)
             _state.update {
-                it.copy(
-                    phase = GamePhase.CASTING,
-                    tension = 0f,
-                    lastLog = null,
-                    statusText = "Заброс на $d м...")
+                it.copy(phase = GamePhase.CASTING,
+tension = 0f,
+lastLog = null,
+statusText = "Заброс на $d м..."
+)
 }
 delay(850)
 _state.update { it.copy(phase = GamePhase.WAITING, statusText = "Ждём поклёвку...") }
@@ -324,7 +324,6 @@ val newCounts = _state.value.catchCounts + (fish.id to ((_state.value.catchCount
 val log = CaughtLog(fish.name, weight, _state.value.depth, earned, isNewRecord)
 vibrate(180)
 playTone(ToneGenerator.TONE_PROP_ACK, 260)
-// Плавная автоматическая смена времени суток каждые 4 заброса
 cycleCounter++
 val nextTime = if (cycleCounter % 4 == 0) {
 val all = TimeOfDay.entries
@@ -357,7 +356,7 @@ _state.update { it.copy(tension = tension, fishDistance = dist.coerceAtLeast(0f)
 }
 private fun pickFish(depth: Int, time: TimeOfDay, weather: Weather, rarityBonus: Float): FishSpecies {
 val candidates = catalog.filter { depth in it.minDepth..it.maxDepth }.ifEmpty { catalog }
-val weightedPool = mutableListOf<FishSpecies>()
+val weightedPool = mutableListOf()
 for (fish in candidates) {
 var weight = when (fish.rarity) {
 "Обычная" -> 10
