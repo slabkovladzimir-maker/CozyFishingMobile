@@ -356,7 +356,7 @@ _state.update { it.copy(tension = tension, fishDistance = dist.coerceAtLeast(0f)
 }
 private fun pickFish(depth: Int, time: TimeOfDay, weather: Weather, rarityBonus: Float): FishSpecies {
 val candidates = catalog.filter { depth in it.minDepth..it.maxDepth }.ifEmpty { catalog }
-val weightedPool = mutableListOf()
+val weightedPool: MutableList<FishSpecies> = mutableListOf()
 for (fish in candidates) {
 var weight = when (fish.rarity) {
 "Обычная" -> 10
